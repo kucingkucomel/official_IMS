@@ -10,8 +10,9 @@ interface MapProps {
 }
 
 const WarehouseMap: React.FC<MapProps> = ({ onSelect, selectedId, user }) => {
-  const mapLon = (lon: number) => ((lon - 100) / (104.5 - 100)) * 100;
-  const mapLat = (lat: number) => ((7 - lat) / (7 - 1)) * 100;
+  // Refined mapping bounds for better visual fit of the stylized peninsula
+  const mapLon = (lon: number) => ((lon - 99.5) / (105.0 - 99.5)) * 100;
+  const mapLat = (lat: number) => ((7.2 - lat) / (7.2 - 1.0)) * 100;
 
   const handleSelect = (wh: Warehouse) => {
     if (user.assignedWarehouseId && user.assignedWarehouseId !== wh.id) {
@@ -48,7 +49,15 @@ const WarehouseMap: React.FC<MapProps> = ({ onSelect, selectedId, user }) => {
         <div className="relative bg-slate-100 rounded-[3rem] border-4 border-white shadow-inner overflow-hidden flex items-center justify-center p-8 aspect-[3/4] max-h-[700px] mx-auto w-full lg:max-w-md">
            <div className="absolute inset-0 opacity-20 pointer-events-none p-12">
               <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                 <path d="M 25,5 L 55,10 L 75,25 L 85,45 L 80,75 L 75,95 L 65,98 L 45,85 L 25,65 L 15,45 L 10,25 Z" stroke="#94a3b8" strokeWidth="0.5" fill="none" strokeDasharray="2,2" />
+                 {/* Improved visual path for Peninsular Malaysia */}
+                 <path 
+                  d="M 35,5 L 65,8 L 75,20 L 85,45 L 82,75 L 75,95 L 68,98 L 45,88 L 30,70 L 25,50 L 22,25 Z" 
+                  stroke="#94a3b8" 
+                  strokeWidth="0.8" 
+                  fill="white" 
+                  fillOpacity="0.5"
+                  strokeDasharray="2,2" 
+                 />
                  <line x1="50" y1="0" x2="50" y2="100" stroke="#cbd5e1" strokeWidth="0.1" />
                  <line x1="0" y1="50" x2="100" y2="50" stroke="#cbd5e1" strokeWidth="0.1" />
               </svg>

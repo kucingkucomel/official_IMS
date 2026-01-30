@@ -1,10 +1,11 @@
+
 import React from 'react';
 import { Product, BinLocation, Supplier } from './types';
 
 export const MOCK_WAREHOUSES = [
   { id: 1, name: 'HZIMS HQ (Main Hub)', address: 'Kuala Lumpur, Malaysia', latitude: 3.1390, longitude: 101.6869 },
   { id: 2, name: 'HZIMS Industrial Center', address: 'Shah Alam, Selangor', latitude: 3.0738, longitude: 101.5183 },
-  { id: 3, name: 'HZIMS South Gateway', address: 'Johor Bahru, Johor', latitude: 1.4927, longitude: 103.7414 }
+  { id: 3, name: 'HZIMS South Gateway', address: 'Johor Bahru, Johor', latitude: 1.8527, longitude: 103.3414 }
 ];
 
 export const MOCK_BINS: BinLocation[] = [
